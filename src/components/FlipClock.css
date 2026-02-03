@@ -1,0 +1,271 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+/* Global Reset */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0; overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  background: #000;
+}
+
+/* Radiant Diagonal Background - Applied to Layout for Fullscreen Support */
+.flipclock-layout {
+  position: relative; width: 100vw; height: 100vh;
+  display: flex; flex-direction: column;
+  z-index: 0;
+  /* Radiant Background Default */
+  background: linear-gradient(45deg, #0f2027, #203a43, #2c5364, #1e3c72, #2a5298);
+  background-size: 300% 300%;
+  animation: diagonalRadiance 25s ease infinite;
+}
+
+/* Dark Mode Override - Matches .theme-minimal-dark class */
+.flipclock-layout.theme-minimal-dark {
+    background: #0f172a; /* Dark Slate */
+    animation: none; /* Disable gradient animation */
+}
+
+@keyframes diagonalRadiance {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Bubbles Container */
+.bubbles-container {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -5; overflow: hidden;
+}
+.bubble {
+    position: absolute; bottom: -50px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    animation: bubbleFloat linear infinite;
+}
+
+@keyframes bubbleFloat {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 0.6; } /* Brighter peak */
+    60% { opacity: 0.3; transform: translateY(-40vh); }
+    100% { transform: translateY(-60vh); opacity: 0; }
+}
+
+/* Header */
+.app-header {
+  height: 80px; padding: 0 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 50;
+}
+
+.view-switcher {
+  display: flex; gap: 4px;
+  background: rgba(0,0,0,0.2);
+  padding: 4px; border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.view-switcher button {
+  background: transparent; border: none; padding: 8px 18px;
+  color: rgba(255,255,255,0.7); font-weight: 500; font-size: 0.9rem;
+  cursor: pointer; transition: all 0.3s; border-radius: 8px;
+}
+.view-switcher button:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.view-switcher button.active {
+  background: rgba(255,255,255,0.2); color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.header-actions { display: flex; gap: 10px; align-items: center; }
+
+.format-toggle {
+  display: flex; background: rgba(0,0,0,0.2); border-radius: 20px;
+  padding: 3px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+}
+.format-toggle span {
+  padding: 5px 12px; border-radius: 16px; font-size: 0.75rem; font-weight: 600;
+  opacity: 0.6; transition: all 0.3s;
+}
+.format-toggle span.active {
+  background: #fff; color: #1e3c72; opacity: 1;
+}
+
+.action-btn {
+  background: rgba(255,255,255,0.1); border-radius: 50%; border: none;
+  width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; cursor: pointer; transition: all 0.2s; backdrop-filter: blur(5px);
+}
+.action-btn:hover { background: rgba(255,255,255,0.25); }
+
+
+/* Main Stage */
+.main-stage {
+  flex: 1; display: flex; justify-content: center; align-items: center;
+  width: 100%; position: relative; z-index: 10;
+}
+
+/* Flip Clock */
+.clock-view-container { display: flex; flex-direction: column; align-items: center; }
+.flipclock { display: flex; align-items: flex-end; gap: 15px; }
+
+.sep { 
+  font-size: 80px; font-weight: 300; opacity: 0.8; margin-bottom: 25px; 
+}
+.ampm-box {
+  background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 6px;
+  font-weight: 600; font-size: 0.9rem; margin-bottom: 30px; margin-left: -5px;
+}
+
+/* Cards */
+.flip-unit { display: flex; flex-direction: column; align-items: center; }
+.label { 
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; 
+    opacity: 0.7; margin-bottom: 12px; font-weight: 600;
+}
+.card {
+  position: relative; width: 120px; height: 180px;
+  perspective: 1500px; border-radius: 10px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.card-face {
+  position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden;
+  background: #222; color: #fff;
+  font-family: 'Inter', sans-serif;
+  backface-visibility: hidden; /* Fix flickering */
+}
+.digit {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-size: 78px; /* Slightly reduced as requested */
+  font-weight: 600; line-height: 180px;
+  letter-spacing: -3px;
+  width: 100%; text-align: center;
+}
+.card-face--upper { 
+    top: 0; border-radius: 10px 10px 0 0; 
+    background: linear-gradient(#2c3e50, #202830);
+    border-bottom: 1px solid rgba(0,0,0,0.3); 
+}
+.card-face--lower { 
+    bottom: 0; border-radius: 0 0 10px 10px; 
+    background: linear-gradient(#202830, #1a1a1a);
+    border-top: 1px solid rgba(255,255,255,0.05); 
+}
+.card-face--lower .digit { top: -100%; }
+
+.card-anim--top { top: 0; transform-origin: 50% 100%; border-radius: 10px 10px 0 0; background: linear-gradient(#2c3e50, #202830); }
+.card-anim--bottom { top: 50%; transform-origin: 50% 0%; border-radius: 0 0 10px 10px; background: linear-gradient(#202830, #1a1a1a); }
+.card-anim--bottom .digit { top: -100%; }
+.flipping .card-anim--top { animation: flipTop 0.5s ease-in forwards; }
+.flipping .card-anim--bottom { animation: flipBottom 0.5s ease-out forwards; }
+@keyframes flipTop { 0% { transform: rotateX(0deg); z-index: 2; } 100% { transform: rotateX(-90deg); z-index: 2; } }
+@keyframes flipBottom { 0% { transform: rotateX(90deg); z-index: 1; } 100% { transform: rotateX(0deg); z-index: 1; } }
+
+.date-display-clean { margin-top: 25px; font-size: 1rem; opacity: 0.9; font-weight: 300; letter-spacing: 0.5px; }
+
+
+/* Panels - Clean Layout */
+.panel-container { width: 100%; display: flex; justify-content: center; }
+
+/* Shared Glass Panel Style */
+.glass-panel {
+    background: rgba(30, 45, 60, 0.7); backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+    padding: 35px; box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    width: 100%; max-width: 450px; display: flex; flex-direction: column; align-items: center; color: #fff;
+}
+.panel-header h3 { 
+    margin: 0 0 25px; font-size: 1.5rem; font-weight: 500; 
+    border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; width: 100%; text-align: center; 
+}
+
+/* Modern Inputs & Buttons */
+.modern-input {
+    background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 10px; color: #fff; font-size: 1.1rem;
+    font-family: inherit; width: 100%; text-align: center;
+}
+.modern-input:focus { outline: none; border-color: #87cefa; background: rgba(0,0,0,0.4); }
+
+.btn-primary {
+    background: #fff; color: #1e3c72; border: none; padding: 12px 25px;
+    border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    margin-top: 10px;
+}
+.btn-primary:hover { background: #e0e0e0; transform: translateY(-1px); }
+
+.add-alarm-box { width: 100%; display: flex; gap: 10px; margin-bottom: 20px; }
+.add-alarm-box .modern-input { flex: 1; }
+.add-alarm-box .btn-primary { margin-top: 0; }
+
+/* Alarm List */
+.alarm-list { width: 100%; list-style: none; padding: 0; margin: 0; max-height: 200px; overflow-y: auto; }
+.alarm-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.alarm-time { font-size: 1.2rem; font-weight: 500; }
+.alarm-time.disabled { opacity: 0.5; text-decoration: line-through; }
+
+.alarm-controls { display: flex; align-items: center; gap: 10px; }
+.delete-btn { background: none; border: none; color: #ff6b6b; font-size: 1.2rem; cursor: pointer; opacity: 0.7; }
+.delete-btn:hover { opacity: 1; transform: scale(1.1); }
+
+/* Switch Toggle (Common) */
+.switch-toggle { position: relative; display: inline-block; width: 40px; height: 22px; }
+.switch-toggle input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(255,255,255,0.2); transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: #87cefa; }
+input:checked + .slider:before { transform: translateX(18px); }
+
+/* Modals */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 2000; }
+.glass-modal {
+    background: #1f2937; border-radius: 16px; width: 90%; max-width: 400px; padding: 25px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5); color: #fff; border: 1px solid rgba(255,255,255,0.1);
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+/* Timer Specific (reusing glass-panel) */
+.timer-panel { justify-content: center; }
+
+
+/* Responsive Design */
+/* Tablet */
+@media (max-width: 768px) {
+  .app-header { padding: 0 20px; }
+  .flipclock { gap: 10px; }
+  .card { width: 90px; height: 140px; }
+  .digit { font-size: 60px; line-height: 140px; }
+  .sep { font-size: 50px; margin-bottom: 15px; }
+  .panel-container { padding: 0 20px; }
+  .glass-panel { width: 95%; padding: 25px; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .app-header { padding: 0 15px; height: 70px; }
+  .header-actions { gap: 5px; }
+  .action-btn { width: 34px; height: 34px; }
+  
+  .flipclock { gap: 6px; }
+  .card { width: 55px; height: 85px; border-radius: 6px; }
+  .digit { font-size: 38px; line-height: 85px; letter-spacing: -1px; }
+  .sep { font-size: 30px; margin-bottom: 10px; }
+  .ampm-box { font-size: 0.7rem; padding: 2px 4px; margin-bottom: 10px; }
+  
+  .label { font-size: 0.6rem; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .date-display-clean { margin-top: 20px; font-size: 0.9rem; }
+  
+  .glass-panel { padding: 20px; }
+  .panel-header h3 { font-size: 1.2rem; margin-bottom: 15px; }
+  
+  /* Modal Mobile */
+  .glass-modal { width: 95%; padding: 20px; }
+}
+
+.fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
